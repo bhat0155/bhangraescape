@@ -14,11 +14,14 @@ const userSelect ={
                 email: true
 }
 
+// Public responses must not expose member email addresses.
+const { email: _email, ...publicUserSelect } = userSelect;
+
 export const memberService = {
     async list(){
      return  await prisma.user.findMany({
             where: {role: {in: ["MEMBER","ADMIN"]}},
-            select: userSelect,
+            select: publicUserSelect,
             orderBy: {createdAt: "desc"}        
        })
     },
@@ -26,7 +29,7 @@ export const memberService = {
     async getMember(memberId: string){
        return await prisma.user.findUnique({
             where: {id: memberId},
-            select: userSelect
+            select: publicUserSelect
         })
     },
 

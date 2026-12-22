@@ -57,7 +57,6 @@ export default async function EventsPage({
         }
         // parse the json into data variable
         data = await res.json() as EventListResponse;
-        console.log({data})
     }catch(err){
         error = err instanceof Error ? err.message : String(err);
     }

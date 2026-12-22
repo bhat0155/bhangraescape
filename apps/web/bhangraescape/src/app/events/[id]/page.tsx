@@ -22,7 +22,6 @@ export default async function EventDetailPage({
   params: { id: string };
 }) {
   const { id: eventId } = await params;  
-  console.log({eventId})
   const apiBase =
     process.env.API_INTERNAL_BASE_URL ?? process.env.NEXT_PUBLIC_API_BASE_URL;
   if (!apiBase) {
@@ -35,7 +34,7 @@ export default async function EventDetailPage({
   const role = session?.user?.role ?? "GUEST";
   const isAdmin = role === "ADMIN"
   // read jwt from cookies and then pass it to express
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const token =
     cookieStore.get("authjs.session-token")?.value ??
     cookieStore.get("__Secure-authjs.session-token")?.value ??
@@ -168,9 +167,8 @@ export default async function EventDetailPage({
   </div>
 </section>
   
-{/* </section> */}
 
-      {/* availbility */}
+      {/* Availability */}
      <section className="space-y-3">
         <h2 className="text-lg font-semibold text-gray-800">Practice Availability</h2>
         <AvailabilityPicker
@@ -184,11 +182,10 @@ export default async function EventDetailPage({
       </section>
       {/* final Mix */}
       <FinalMix title={finalTitle} url={finalUrl} role={role} eventId={eventId} />
-      {/* <MediaGrid items={mediaItems}></MediaGrid> */}
       <MediaManager eventId={event.id} role={role} initialMedia={mediaItems} token={token}/>
 
       {/* Delete */}
-      {isAdmin && <DeleteEvent eventId={eventId} role={role}/>}
+      {isAdmin && <DeleteEvent eventId={eventId} />}
     </div>
   );
 }

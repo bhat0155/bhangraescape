@@ -90,7 +90,6 @@ export default function AvailabilityPicker({
       setSelected(new Set(data.myDays));
       setTallies(data.tallies);
       setTopDays(data.topDays);
-      console.log("SAVE successful, received data:", data);
     } catch (err) {
       console.error("Error during save operation:", err);
     } finally {

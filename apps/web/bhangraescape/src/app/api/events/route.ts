@@ -4,8 +4,6 @@ import { getRawAuthToken } from "@/lib/auth";
 const API_BASE = process.env.API_INTERNAL_BASE_URL!
 
 export async function POST(req: NextRequest) {
-  console.log("➡️ [Proxy] POST /api/events hit");
-
   const rawJWT = await getRawAuthToken(req);
   const body = await req.json();
 

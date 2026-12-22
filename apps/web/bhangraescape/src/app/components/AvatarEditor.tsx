@@ -59,7 +59,7 @@ export default function AvatarEditor({
         }
         onDone()
      }catch(err){
-        setTextError(`${err?.message || "Cannot update name and description"}`)
+        setTextError(err instanceof Error ? err.message : "Cannot update name and description")
      }finally{
       setSaving(false)
      }
@@ -126,9 +126,9 @@ export default function AvatarEditor({
     onDone();
 
     }catch(err){
-      console.log(err)
+      console.error(err)
       setUploadStep("FAILED")
-      setUploadError(err?.message || "Failed to save the avatar")
+      setUploadError(err instanceof Error ? err.message : "Failed to save the avatar")
     }
   }
 

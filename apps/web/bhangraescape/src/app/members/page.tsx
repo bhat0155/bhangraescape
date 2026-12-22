@@ -14,8 +14,7 @@ const origin = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
         throw new Error(`Failed to load the members ${res.statusText}`);
     }
 
-    const items =(await res.json()) as Member[];
-   const members = items?.data;
+    const { data: members } = (await res.json()) as { data: Member[] };
 
 
 
