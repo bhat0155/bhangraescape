@@ -48,7 +48,6 @@ export const eventController = {
         try{
             const {params, body}=(req as any).validated ?? {params: req.params, body: req.body}
             const user = (req as any).user ?? { id: "stub-user", role: "MEMBER" }
-            console.log("Toggling interest for user", user, "event", params.eventId, "interested?", body.interested);
             const result = await eventService.toggleInterest(user, params.eventId, body.interested);
             res.json(result);
         }catch(err){
@@ -72,7 +71,6 @@ export const eventController = {
             const {params,body}=(req as any).validated ?? {params: req.params, body: req.body};
             const user = (req as any).user;
             const data= await eventService.setAvailability(user, params.eventId, body.days)
-            console.log(`the eventId for set availability is ${params.eventId}`)
             res.json(data)
         }catch(err){
             next(err)

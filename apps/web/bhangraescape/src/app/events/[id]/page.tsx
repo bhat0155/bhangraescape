@@ -22,7 +22,6 @@ export default async function EventDetailPage({
   params: { id: string };
 }) {
   const { id: eventId } = await params;  
-  console.log({eventId})
   const apiBase =
     process.env.API_INTERNAL_BASE_URL ?? process.env.NEXT_PUBLIC_API_BASE_URL;
   if (!apiBase) {

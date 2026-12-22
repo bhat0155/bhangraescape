@@ -1,6 +1,7 @@
 // apps/api/src/middlewares/auth.ts
 import type { Request, Response, NextFunction } from "express";
 import { decode } from "@auth/core/jwt";
+import { prisma } from "../lib/prisma";
 
 function getBearer(req: Request): string | null {
   const h = req.headers.authorization || "";
@@ -56,11 +57,23 @@ export async function authSession(req: Request, _res: Response, next: NextFuncti
       return next();
     }
 
+    // Read the role from the database on every request so that a role change
+    // (promotion or demotion) takes effect immediately instead of when the token expires.
+    const userId = payload.sub ?? "";
+    const dbUser = userId
+      ? await prisma.user.findUnique({ where: { id: userId }, select: { role: true } })
+      : null;
+
+    if (!dbUser) {
+      (req as any).user = null;
+      return next();
+    }
+
     (req as any).user = {
-      id: payload.sub ?? "",
+      id: userId,
       name: (payload as any).name ?? undefined,
       email: (payload as any).email ?? undefined,
-      role: (payload as any).role ?? "GUEST",
+      role: dbUser.role ?? "GUEST",
     };
 
     return next();

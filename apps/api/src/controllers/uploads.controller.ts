@@ -6,12 +6,30 @@ import {listMediaByEventServices, patchMediaService} from "../services/uploads.s
 export async function presigned(req: Request, res: Response, next: NextFunction){
     try{
         const user = (req as any).user;
-        if(!user.id){
+        if(!user?.id){
            return res.status(401).json("Please sign in to upload")
         }
 
         const {prefix = "avatars", contentType, ext} = req.body || {};
         if (!contentType) return res.status(422).json({ error: "contentType required" });
+
+        // Only allow image uploads, and only allow admins to upload into the events folder.
+        const allowedImageTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+        const allowedVideoTypes = ["video/mp4", "video/webm", "video/quicktime"];
+        const allowedTypes = prefix === "events" ? [...allowedImageTypes, ...allowedVideoTypes] : allowedImageTypes;
+        if (typeof contentType !== "string" || !allowedTypes.includes(contentType.toLowerCase())) {
+            return res.status(422).json({ error: "Unsupported contentType" });
+        }
+        if (prefix !== "avatars" && prefix !== "events") {
+            return res.status(422).json({ error: "prefix must be avatars or events" });
+        }
+        if (prefix === "events" && user.role !== "ADMIN") {
+            return res.status(403).json({ error: "Forbidden, insufficient role" });
+        }
+        // An empty ext is allowed: the web client sends "" when the file name has no extension.
+        if (ext !== undefined && ext !== "" && (typeof ext !== "string" || !/^[a-z0-9.]{1,10}$/i.test(ext))) {
+            return res.status(422).json({ error: "Invalid file extension" });
+        }
         const data = await presignUpload({
             prefix,
             contentType,

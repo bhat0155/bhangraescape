@@ -6,6 +6,10 @@ const getBackendBase = () =>
   process.env.API_INTERNAL_BASE_URL ?? process.env.NEXT_PUBLIC_API_BASE_URL;
 
 export async function GET(req: Request) {
+  // Debug endpoint: only available outside production.
+  if (process.env.NODE_ENV === "production") {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
   // 1) Extract JWT from the Auth.js cookie
   const token = await getRawAuthToken(req);
   if (!token) {

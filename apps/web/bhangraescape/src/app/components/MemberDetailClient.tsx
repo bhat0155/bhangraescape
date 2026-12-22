@@ -22,8 +22,6 @@ export default function MemberDetailClient({
   const memberRole = member?.role === "ADMIN"
   const [open, setOpen] = useState(false);
 
-  console.log({memberRole})
-
   const initials =
     member.name
       ?.split(" ")

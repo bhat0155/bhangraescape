@@ -126,7 +126,7 @@ export default function AvatarEditor({
     onDone();
 
     }catch(err){
-      console.log(err)
+      console.error(err)
       setUploadStep("FAILED")
       setUploadError(err?.message || "Failed to save the avatar")
     }

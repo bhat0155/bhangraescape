@@ -8,7 +8,7 @@ export async function GET(){
     const res = await fetch(`${API_BASE}/members`, {cache: "no-store"});
 
     if(!res.ok){
-        const text = await res.text().catch((err)=> console.log(err));
+        const text = await res.text().catch((err)=> console.error(err));
         return NextResponse.json({
             error: `Upstream failed: ${res.status} ${res.statusText}`, detail: text
         }, {status: 500})

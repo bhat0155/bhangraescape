@@ -56,9 +56,8 @@ async function directS3Upload(presign: PresignResponse, file: File){
 
     // s3 returns 204 on success
     if(resS3.status !=204){
-        const errorText = await resS3.text().catch((err)=>console.log(err));
-        console.log(errorText)
-        throw new Error(`Direct S3 upload failed. Status ${resS3.status}. ${resS3 || ""}`.trim())
+        const errorText = await resS3.text().catch(() => "");
+        throw new Error(`Direct S3 upload failed. Status ${resS3.status}. ${errorText}`.trim())
     }
 }
 
@@ -144,7 +143,7 @@ export default function MediaManager({ eventId, role, initialMedia, token }: Pro
             setShowUploader(false)
 
         }catch(err){
-            console.log(err)
+            console.error(err)
             setUploadState((s)=> ({
                 ...s,
                 status: "FAILED",
@@ -153,7 +152,7 @@ export default function MediaManager({ eventId, role, initialMedia, token }: Pro
         }
 
     }catch(err){
-        console.log(err);
+        console.error(err);
         setUploadState((s)=>({
             ...s,
             status: "FAILED",
